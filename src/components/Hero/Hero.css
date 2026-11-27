@@ -1,0 +1,374 @@
+.hero {
+  position: relative;
+  padding: 50px 0 60px;
+  overflow: hidden;
+}
+
+.hero-bg-decoration {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-primary-50) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 380px;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-text {
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* ---- Badges Row ---- */
+.hero-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.live-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: #E8F5E9;
+  color: #1B5E20;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid #C8E6C9;
+}
+
+.pulse-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2E7D32;
+  animation: pulse 1.5s infinite;
+}
+
+.error-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: #FFEBEE;
+  color: #C62828;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.loading-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-50);
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.scale-id-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: #FFFFFF;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+}
+
+.hero-title {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin-bottom: 18px;
+}
+
+.city-highlight {
+  color: var(--color-primary-dark);
+  position: relative;
+}
+
+.hero-title-accent {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 520px;
+  margin-bottom: 26px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--color-border-light);
+}
+
+.hero-stat strong {
+  color: var(--color-text);
+}
+
+/* ---- Error Banner ---- */
+.hero-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #FFF3E0;
+  border-radius: var(--radius-md);
+  border: 1px solid #FFE0B2;
+  margin-top: 18px;
+  color: #BF360C;
+  font-size: 13px;
+}
+
+.error-icon {
+  flex-shrink: 0;
+}
+
+.error-text {
+  flex: 1;
+}
+
+.error-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: #FFFFFF;
+  border: 1px solid #FFB74D;
+  color: #E65100;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error-retry-btn:hover {
+  background: #FFF8E1;
+}
+
+/* ---- AQI Card ---- */
+.hero-aqi-card {
+  animation: fadeInUp 0.5s ease 0.15s both;
+}
+
+.aqi-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 28px;
+  border-radius: var(--radius-2xl);
+  color: white;
+  box-shadow: var(--shadow-xl), 0 8px 32px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+.aqi-card-inner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.aqi-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.95;
+  margin-bottom: 16px;
+}
+
+.aqi-card-label {
+  flex: 1;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.aqi-card-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  transition: background var(--transition-fast);
+}
+
+.aqi-card-refresh:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.aqi-gauge {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin-bottom: 14px;
+}
+
+.aqi-circle-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.aqi-progress-ring {
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+.aqi-gauge-value {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.aqi-number {
+  font-size: 52px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.aqi-unit {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.aqi-level-badge {
+  padding: 6px 20px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.aqi-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.95;
+  text-align: center;
+  max-width: 320px;
+  margin-bottom: 12px;
+}
+
+.aqi-recommendation svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.aqi-mask-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-title {
+    font-size: 34px;
+  }
+
+  .hero-aqi-card {
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero {
+    padding: 32px 0 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 28px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+  }
+
+  .aqi-card-inner {
+    padding: 24px 20px;
+  }
+
+  .aqi-gauge {
+    width: 140px;
+    height: 140px;
+  }
+
+  .aqi-number {
+    font-size: 42px;
+  }
+}

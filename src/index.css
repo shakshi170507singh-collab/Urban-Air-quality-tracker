@@ -1,0 +1,259 @@
+/* ============================================
+   AirCare — Global Design System
+   ============================================ */
+
+:root {
+  /* ---- Primary Palette ---- */
+  --color-primary: #4A9B7F;
+  --color-primary-light: #7CB69D;
+  --color-primary-lighter: #B8D8C8;
+  --color-primary-dark: #2D7A5E;
+  --color-primary-50: #EDF7F2;
+  --color-primary-100: #D4EDDF;
+
+  /* ---- Secondary / Teal ---- */
+  --color-secondary: #2A8F8F;
+  --color-secondary-light: #4DB8B8;
+  --color-secondary-dark: #1D6B6B;
+
+  /* ---- Neutrals ---- */
+  --color-bg: #F5F9F7;
+  --color-bg-alt: #EBF2EE;
+  --color-card: #FFFFFF;
+  --color-card-hover: #FAFCFB;
+  --color-text: #1A2B23;
+  --color-text-secondary: #4A5E53;
+  --color-text-muted: #8A9B92;
+  --color-border: #D8E5DE;
+  --color-border-light: #E8F0EB;
+  --color-divider: #EDF3F0;
+
+  /* ---- Semantic ---- */
+  --color-success: #34A853;
+  --color-warning: #F5A623;
+  --color-danger: #D94040;
+  --color-info: #4A90D9;
+
+  /* ---- AQI Scale ---- */
+  --aqi-good: #4CAF50;
+  --aqi-good-bg: #E8F5E9;
+  --aqi-moderate: #FFB300;
+  --aqi-moderate-bg: #FFF8E1;
+  --aqi-sensitive: #FF9800;
+  --aqi-sensitive-bg: #FFF3E0;
+  --aqi-unhealthy: #E53935;
+  --aqi-unhealthy-bg: #FFEBEE;
+  --aqi-very-unhealthy: #8E24AA;
+  --aqi-very-unhealthy-bg: #F3E5F5;
+  --aqi-hazardous: #880E4F;
+  --aqi-hazardous-bg: #FCE4EC;
+
+  /* ---- Shadows ---- */
+  --shadow-xs: 0 1px 2px rgba(26, 43, 35, 0.04);
+  --shadow-sm: 0 1px 4px rgba(26, 43, 35, 0.06), 0 1px 2px rgba(26, 43, 35, 0.04);
+  --shadow-md: 0 4px 16px rgba(26, 43, 35, 0.08), 0 1px 4px rgba(26, 43, 35, 0.04);
+  --shadow-lg: 0 8px 32px rgba(26, 43, 35, 0.1), 0 2px 8px rgba(26, 43, 35, 0.04);
+  --shadow-xl: 0 16px 48px rgba(26, 43, 35, 0.12);
+  --shadow-glow: 0 0 24px rgba(74, 155, 127, 0.15);
+
+  /* ---- Radii ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---- Typography ---- */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ---- Transitions ---- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* ---- Layout ---- */
+  --max-width: 1200px;
+  --header-height: 72px;
+}
+
+/* ---- Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ---- Utility Classes ---- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+.section {
+  padding: 48px 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 32px 0;
+  }
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-light);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.demo-badge {
+  background: var(--color-primary-50);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary-100);
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ---- Focus ---- */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: var(--color-primary-100);
+  color: var(--color-text);
+}
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.animate-in-delay-1 { animation-delay: 0.1s; }
+.animate-in-delay-2 { animation-delay: 0.2s; }
+.animate-in-delay-3 { animation-delay: 0.3s; }
+.animate-in-delay-4 { animation-delay: 0.4s; }

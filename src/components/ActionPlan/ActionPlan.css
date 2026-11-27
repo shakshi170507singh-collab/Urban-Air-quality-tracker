@@ -1,0 +1,149 @@
+.action-plan {
+  background: var(--color-bg);
+}
+
+.plan-progress {
+  text-align: right;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.progress-bar-track {
+  width: 160px;
+  height: 6px;
+  background: var(--color-border-light);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-left: auto;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ---- Tasks ---- */
+.action-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.action-task:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.action-task.completed {
+  opacity: 0.6;
+  background: var(--color-bg);
+}
+
+.action-task.completed .task-title {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.action-task.completed .task-description {
+  text-decoration: line-through;
+}
+
+/* ---- Checkbox ---- */
+.task-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all var(--transition-fast);
+}
+
+.task-checkbox.checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.task-checkbox:hover:not(.checked) {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-light);
+}
+
+/* ---- Task Icon ---- */
+.task-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---- Task Content ---- */
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.task-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.task-priority-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+
+.task-description {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .action-task {
+    padding: 14px 16px;
+  }
+
+  .task-icon {
+    display: none;
+  }
+
+  .plan-progress {
+    display: none;
+  }
+}
